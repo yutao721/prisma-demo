@@ -1,0 +1,45 @@
+### 分页查询文章列表
+GET http://localhost:4000/posts?page=1&pageSize=10
+
+### 查询单篇文章详情
+GET http://localhost:4000/posts/1
+
+### 创建文章并自动关联/创建分类（M:N 显式关联）
+POST http://localhost:4000/posts
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "NestJS + Prisma 事务与并发控制",
+  "authorId": 1,
+  "published": true,
+  "categories": ["Prisma", "NestJS"]
+}
+
+### 更新文章
+PATCH http://localhost:4000/posts/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "published": true,
+  "categories": ["Prisma", "Backend"]
+}
+
+### 事务 + 原子自增阅读量
+POST http://localhost:4000/posts/1/views
+
+### 删除文章
+DELETE http://localhost:4000/posts/999
+
+### 查询所有分类（含文章数量统计）
+GET http://localhost:4000/categories
+
+### 创建分类
+POST http://localhost:4000/categories
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Docker"
+}

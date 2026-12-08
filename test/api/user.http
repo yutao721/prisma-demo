@@ -1,33 +1,69 @@
-GET http://localhost:4000/user/getAll
+### 健康检查
+GET http://localhost:4000/health
 
-###
+### OpenAPI JSON（Apifox URL 同步地址）
+GET http://localhost:4000/api-docs-json
 
-POST http://localhost:4000/user/createOne
+### 获取所有用户（含 Profile 与文章数）
+GET http://localhost:4000/users
+
+### 用户文章与阅读量统计（原生 SQL $queryRaw）
+GET http://localhost:4000/users/stats
+
+### 按 ID 查询用户（含关联 Profile 和 Posts）
+GET http://localhost:4000/users/1
+
+### 创建单个用户（可选同时创建 Profile）
+POST http://localhost:4000/users
 Content-Type: application/json
 Accept: application/json
 
 {
   "email": "elsa2@prisma.io",
-  "name": "Elsa Prisma"
+  "name": "Elsa Prisma",
+  "biography": "Full-stack learner"
 }
 
-
-###
-
-POST http://localhost:4000/user/createMany
+### 批量创建用户
+POST http://localhost:4000/users/batch
 Content-Type: application/json
 Accept: application/json
 
-[
-  { "name": "Bob", "email": "bob@prisma.io" },
-  { "name": "Bobo", "email": "bob@prisma.io" }, 
-  { "name": "Yewande", "email": "yewande@prisma.io" },
-  { "name": "Angelique", "email": "angelique@prisma.io" }
-]
+{
+  "users": [
+    { "name": "Bob", "email": "bob@prisma.io" },
+    { "name": "Bobo", "email": "bob@prisma.io" },
+    { "name": "Yewande", "email": "yewande@prisma.io" },
+    { "name": "Angelique", "email": "angelique@prisma.io" }
+  ]
+}
 
-### 
+### 更新用户与 Profile（Upsert）
+PATCH http://localhost:4000/users/1
+Content-Type: application/json
+Accept: application/json
 
-GET http://localhost:4000/user/findUnique?id=1
+{
+  "name": "Alice Updated",
+  "biography": "Updated bio via Prisma upsert"
+}
 
-###
-GET http://localhost:4000/timePeriod/findUniqueByTimePeriod
+### 删除用户（事务清理关联数据）
+DELETE http://localhost:4000/users/999
+
+### 季度统计列表
+GET http://localhost:4000/time-periods
+
+### 复合主键查询
+GET http://localhost:4000/time-periods/2020/4
+
+### 复合主键 Upsert
+PUT http://localhost:4000/time-periods
+Content-Type: application/json
+Accept: application/json
+
+{
+  "year": 2026,
+  "quarter": 1,
+  "total": 2500.5
+}
