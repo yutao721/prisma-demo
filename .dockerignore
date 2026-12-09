@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env
+.env.*
+mysql_data
+logs
+*.log
+.idea
+.vscode
+docs
+test
