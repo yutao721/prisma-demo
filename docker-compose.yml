@@ -17,6 +17,7 @@ services:
     restart: unless-stopped
 
   backend:
+    image: ${BACKEND_IMAGE:-prisma-demo-backend:latest}
     build: .
     container_name: prisma_demo_backend
     depends_on:
