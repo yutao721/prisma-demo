@@ -1,9 +1,11 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsString } from "class-validator";
+import { IsNotEmpty, IsString, MaxLength } from "class-validator";
 
 export class CreateCategoryDto {
   @ApiProperty({ example: "Docker", description: "分类名称（唯一）" })
   @IsString()
+  @IsNotEmpty()
+  @MaxLength(100)
   name: string;
 }
 

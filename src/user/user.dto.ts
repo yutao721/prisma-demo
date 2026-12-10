@@ -6,6 +6,7 @@ import {
   IsEnum,
   IsOptional,
   IsString,
+  MaxLength,
   ValidateNested,
 } from "class-validator";
 import { Type } from "class-transformer";
@@ -13,11 +14,13 @@ import { Type } from "class-transformer";
 export class CreateUserDto {
   @ApiProperty({ example: "elsa@prisma.io", description: "用户邮箱（唯一）" })
   @IsEmail()
+  @MaxLength(191)
   email: string;
 
   @ApiPropertyOptional({ example: "Elsa", description: "用户昵称" })
   @IsOptional()
   @IsString()
+  @MaxLength(100)
   name?: string;
 
   @ApiPropertyOptional({ enum: Role, default: Role.USER, description: "用户角色" })
@@ -46,6 +49,7 @@ export class UpdateUserDto {
   @ApiPropertyOptional({ example: "Alice Updated", description: "用户昵称" })
   @IsOptional()
   @IsString()
+  @MaxLength(100)
   name?: string;
 
   @ApiPropertyOptional({ enum: Role, description: "用户角色" })

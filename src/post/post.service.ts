@@ -106,7 +106,10 @@ export class PostService {
             }
           : {}),
       },
-      include: { categories: { include: { category: true } } },
+      include: {
+        author: { select: { id: true, name: true, email: true } },
+        categories: { include: { category: true } },
+      },
     });
   }
 
@@ -122,11 +125,23 @@ export class PostService {
         data: { profileViews: { increment: 1 } },
       });
 
-      return post;
+      return tx.post.findUniqueOrThrow({
+        where: { id: post.id },
+        include: {
+          author: { select: { id: true, name: true, email: true } },
+          categories: { include: { category: true } },
+        },
+      });
     });
   }
 
   remove(id: number) {
-    return this.prisma.post.delete({ where: { id } });
+    return this.prisma.post.delete({
+      where: { id },
+      include: {
+        author: { select: { id: true, name: true, email: true } },
+        categories: { include: { category: true } },
+      },
+    });
   }
 }

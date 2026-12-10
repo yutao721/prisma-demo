@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
-import { Role } from "@prisma/client";
+import { Prisma, Role } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateUserDto, UpdateUserDto } from "./user.dto";
 
@@ -54,13 +54,34 @@ export class UserService {
   }
 
   createMany(users: CreateUserDto[]) {
-    return this.prisma.user.createMany({
-      data: users.map((u) => ({
-        email: u.email,
-        name: u.name,
-        role: u.role ?? Role.USER,
-      })),
-      skipDuplicates: true,
+    return this.prisma.$transaction(async (tx) => {
+      let count = 0;
+
+      for (const user of users) {
+        try {
+          await tx.user.create({
+            data: {
+              email: user.email,
+              name: user.name,
+              role: user.role ?? Role.USER,
+              ...(user.biography !== undefined
+                ? { profile: { create: { biography: user.biography } } }
+                : {}),
+            },
+          });
+          count += 1;
+        } catch (error) {
+          if (
+            error instanceof Prisma.PrismaClientKnownRequestError &&
+            error.code === "P2002"
+          ) {
+            continue;
+          }
+          throw error;
+        }
+      }
+
+      return { count };
     });
   }
 

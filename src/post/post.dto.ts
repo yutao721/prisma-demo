@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { Type } from "class-transformer";
+import { Transform, Type } from "class-transformer";
 import {
   IsArray,
   IsBoolean,
@@ -7,6 +7,7 @@ import {
   IsOptional,
   IsString,
   Max,
+  MaxLength,
   Min,
 } from "class-validator";
 
@@ -28,14 +29,19 @@ export class QueryPostDto {
 
   @ApiPropertyOptional({ description: "是否已发布（true/false）" })
   @IsOptional()
+  @Transform(({ value }) => {
+    if (value === "true") return true;
+    if (value === "false") return false;
+    return value;
+  })
   @IsBoolean()
-  @Type(() => Boolean)
   published?: boolean;
 }
 
 export class CreatePostDto {
   @ApiProperty({ example: "NestJS + Prisma 实战", description: "文章标题" })
   @IsString()
+  @MaxLength(200)
   title: string;
 
   @ApiProperty({ example: 1, description: "作者 ID" })
@@ -57,6 +63,7 @@ export class CreatePostDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
+  @MaxLength(100, { each: true })
   categories?: string[];
 
   @ApiPropertyOptional({ description: "评论 JSON 数据" })
@@ -83,6 +90,7 @@ export class UpdatePostDto {
   @IsOptional()
   @IsArray()
   @IsString({ each: true })
+  @MaxLength(100, { each: true })
   categories?: string[];
 }
 
